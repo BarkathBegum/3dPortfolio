@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Full Stack Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">DEV<span>.PORTFOLIO</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#timeline">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">&#9776;</div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-tag">FULL STACK DEVELOPER</div>
+      <h1 class="hero-title">
+        <span class="line1">Building</span>
+        <span class="line2">Digital <em>Worlds</em></span>
+      </h1>
+      <p class="hero-sub">Crafting immersive web experiences with code, creativity & cutting-edge tech.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Let's Talk</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-cube-wrap">
+            <canvas id="aboutCanvas"></canvas>
+          </div>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-num" data-target="5">0</span><span class="stat-label">Years Exp</span></div>
+            <div class="stat"><span class="stat-num" data-target="40">0</span><span class="stat-label">Projects</span></div>
+            <div class="stat"><span class="stat-num" data-target="20">0</span><span class="stat-label">Clients</span></div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-tag">ABOUT ME</div>
+          <h2>Turning Ideas Into <span class="glow-text">Reality</span></h2>
+          <p>I'm a passionate Full Stack Developer who loves building scalable, high-performance web applications. From sleek frontends to robust backends — I own the entire stack.</p>
+          <p>I thrive at the intersection of design and engineering, delivering products that are both beautiful and functional.</p>
+          <div class="about-badges">
+            <span class="badge">React</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">TypeScript</span>
+            <span class="badge">Python</span>
+            <span class="badge">AWS</span>
+            <span class="badge">Docker</span>
+          </div>
+          <a href="#" class="btn-primary" id="downloadCV">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">TECH STACK</div>
+        <h2>Skills & <span class="glow-text">Expertise</span></h2>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-delay="0">
+          <div class="skill-icon">&#9670;</div>
+          <h3>Frontend</h3>
+          <div class="skill-bars">
+            <div class="skill-row"><span>React / Next.js</span><div class="bar"><div class="bar-fill" data-pct="92"></div></div></div>
+            <div class="skill-row"><span>TypeScript</span><div class="bar"><div class="bar-fill" data-pct="88"></div></div></div>
+            <div class="skill-row"><span>CSS / Tailwind</span><div class="bar"><div class="bar-fill" data-pct="90"></div></div></div>
+            <div class="skill-row"><span>Three.js / WebGL</span><div class="bar"><div class="bar-fill" data-pct="75"></div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-delay="100">
+          <div class="skill-icon">&#9671;</div>
+          <h3>Backend</h3>
+          <div class="skill-bars">
+            <div class="skill-row"><span>Node.js / Express</span><div class="bar"><div class="bar-fill" data-pct="90"></div></div></div>
+            <div class="skill-row"><span>Python / FastAPI</span><div class="bar"><div class="bar-fill" data-pct="85"></div></div></div>
+            <div class="skill-row"><span>PostgreSQL</span><div class="bar"><div class="bar-fill" data-pct="82"></div></div></div>
+            <div class="skill-row"><span>MongoDB</span><div class="bar"><div class="bar-fill" data-pct="78"></div></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-delay="200">
+          <div class="skill-icon">&#9632;</div>
+          <h3>DevOps & Cloud</h3>
+          <div class="skill-bars">
+            <div class="skill-row"><span>AWS</span><div class="bar"><div class="bar-fill" data-pct="80"></div></div></div>
+            <div class="skill-row"><span>Docker / K8s</span><div class="bar"><div class="bar-fill" data-pct="75"></div></div></div>
+            <div class="skill-row"><span>CI/CD Pipelines</span><div class="bar"><div class="bar-fill" data-pct="83"></div></div></div>
+            <div class="skill-row"><span>Linux / Bash</span><div class="bar"><div class="bar-fill" data-pct="70"></div></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tech-orbit" id="techOrbit">
+        <canvas id="orbitCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">CAREER PATH</div>
+        <h2>My <span class="glow-text">Journey</span></h2>
+      </div>
+      <div class="timeline-wrap">
+
+        <div class="timeline-item left" data-delay="0">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tl-year">2021</div>
+            <h3>Junior Developer</h3>
+            <div class="tl-company">TechStartup Inc.</div>
+            <p>Built responsive web apps using React and REST APIs. Collaborated in agile sprints to deliver features on time.</p>
+            <div class="tl-tags"><span>React</span><span>REST API</span><span>Git</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item right" data-delay="150">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tl-year">2022</div>
+            <h3>Full Stack Developer</h3>
+            <div class="tl-company">Digital Agency Co.</div>
+            <p>Led development of client-facing SaaS platforms. Introduced TypeScript and improved test coverage by 60%.</p>
+            <div class="tl-tags"><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item left" data-delay="300">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tl-year">2023</div>
+            <h3>Senior Developer</h3>
+            <div class="tl-company">Accenture</div>
+            <p>Architected microservices on AWS, mentored junior developers, and drove cloud migration for enterprise clients.</p>
+            <div class="tl-tags"><span>AWS</span><span>Docker</span><span>Microservices</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item right" data-delay="450">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tl-year">2025</div>
+            <h3>Lead Engineer</h3>
+            <div class="tl-company">Accenture</div>
+            <p>Leading a cross-functional team building AI-powered web products. Driving technical strategy and architecture decisions.</p>
+            <div class="tl-tags"><span>AI/ML</span><span>Leadership</span><span>K8s</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">PORTFOLIO</div>
+        <h2>Featured <span class="glow-text">Projects</span></h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card" data-delay="0">
+          <div class="project-glow"></div>
+          <div class="project-num">01</div>
+          <h3>AI Dashboard Platform</h3>
+          <p>Real-time analytics dashboard powered by ML models. Built with React, Python FastAPI, and deployed on AWS ECS.</p>
+          <div class="project-tech"><span>React</span><span>Python</span><span>AWS</span><span>ML</span></div>
+          <div class="project-links">
+            <a href="#" class="proj-link">Live Demo &#8599;</a>
+            <a href="#" class="proj-link">GitHub &#8599;</a>
+          </div>
+        </div>
+
+        <div class="project-card" data-delay="100">
+          <div class="project-glow"></div>
+          <div class="project-num">02</div>
+          <h3>E-Commerce Microservices</h3>
+          <p>Scalable e-commerce backend with 8 microservices, event-driven architecture using Kafka, and Redis caching.</p>
+          <div class="project-tech"><span>Node.js</span><span>Kafka</span><span>Redis</span><span>Docker</span></div>
+          <div class="project-links">
+            <a href="#" class="proj-link">Case Study &#8599;</a>
+            <a href="#" class="proj-link">GitHub &#8599;</a>
+          </div>
+        </div>
+
+        <div class="project-card" data-delay="200">
+          <div class="project-glow"></div>
+          <div class="project-num">03</div>
+          <h3>3D Portfolio Builder</h3>
+          <p>A no-code 3D portfolio generator with Three.js, custom shaders, and real-time preview built for developers.</p>
+          <div class="project-tech"><span>Three.js</span><span>WebGL</span><span>React</span></div>
+          <div class="project-links">
+            <a href="#" class="proj-link">Live Demo &#8599;</a>
+            <a href="#" class="proj-link">GitHub &#8599;</a>
+          </div>
+        </div>
+
+        <div class="project-card" data-delay="300">
+          <div class="project-glow"></div>
+          <div class="project-num">04</div>
+          <h3>DevOps Automation Suite</h3>
+          <p>Internal tooling for CI/CD pipeline management, log aggregation, and alert routing across 20+ microservices.</p>
+          <div class="project-tech"><span>Python</span><span>Kubernetes</span><span>Grafana</span></div>
+          <div class="project-links">
+            <a href="#" class="proj-link">Case Study &#8599;</a>
+            <a href="#" class="proj-link">GitHub &#8599;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <canvas id="contactCanvas"></canvas>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">GET IN TOUCH</div>
+        <h2>Let's <span class="glow-text">Connect</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Open to new opportunities, collaborations, and interesting challenges. Drop me a message.</p>
+          <div class="contact-items">
+            <div class="contact-item"><span class="ci-icon">&#9993;</span><span>yourname@email.com</span></div>
+            <div class="contact-item"><span class="ci-icon">&#128205;</span><span>India</span></div>
+            <div class="contact-item"><span class="ci-icon">&#128279;</span><span>linkedin.com/in/yourprofile</span></div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-btn">GitHub</a>
+            <a href="#" class="social-btn">LinkedIn</a>
+            <a href="#" class="social-btn">Twitter</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required />
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required />
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Subject" />
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <div class="form-line"></div>
+          </div>
+          <button type="submit" class="btn-primary">Send Message &#9654;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <span class="nav-logo">DEV<span>.PORTFOLIO</span></span>
+      <p>Built with Three.js &amp; passion &mdash; &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
