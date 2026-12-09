@@ -135,7 +135,7 @@
 (function initOrbit() {
   const canvas = document.getElementById('orbitCanvas');
   const ctx    = canvas.getContext('2d');
-  const techs  = ['React', 'Node.js', 'TypeScript', 'Python', 'AWS', 'Docker', 'PostgreSQL', 'MongoDB', 'GraphQL', 'Redis'];
+  const techs  = ['Java', 'Spring Boot', 'React', 'Node.js', 'TypeScript', 'Python', 'AWS', 'Google Cloud', 'MongoDB', 'N8N'];
 
   function resize() {
     canvas.width  = canvas.parentElement.clientWidth;
@@ -275,17 +275,129 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.skill-card, .timeline-item, .project-card, .about-stats').forEach(el => observer.observe(el));
 
-/* ===== CONTACT FORM ===== */
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('button[type="submit"]');
-  const orig = btn.textContent;
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-  setTimeout(() => {
-    btn.textContent = 'Message Sent!';
-    btn.style.background = 'linear-gradient(135deg, #00f5ff, #4d79ff)';
-    setTimeout(() => { btn.textContent = orig; btn.disabled = false; btn.style.background = ''; }, 3000);
-    this.reset();
-  }, 1200);
+// /* ===== CONTACT FORM ===== */
+// document.getElementById('contactForm').addEventListener('submit', function(e) {
+//   e.preventDefault();
+//   const btn = this.querySelector('button[type="submit"]');
+//   const orig = btn.textContent;
+//   btn.textContent = 'Sending...';
+//   btn.disabled = true;
+//   setTimeout(() => {
+//     btn.textContent = 'Message Sent!';
+//     btn.style.background = 'linear-gradient(135deg, #00f5ff, #4d79ff)';
+//     setTimeout(() => { btn.textContent = orig; btn.disabled = false; btn.style.background = ''; }, 3000);
+//     this.reset();
+//   }, 1200);
+// });
+
+
+  document.getElementById('downloadCV').addEventListener('click', async function (e) {
+    // 1. Stop the default static link behavior
+    e.preventDefault(); 
+
+    const fileUrl = this.getAttribute('href');
+    
+    // 2. Generate a random string or number (e.g., 6-digit random ID)
+    const randomValue = Math.random().toString(36).substring(2, 8).toUpperCase(); 
+    const newFileName = `ParakathBegam_AI_Engineer_${randomValue}.pdf`;
+
+    try {
+      // 3. Fetch the original file from the resume folder into memory (creates a copy)
+      const response = await fetch(fileUrl);
+      if (!response.ok) throw new Error('File not found');
+      const fileBlob = await response.blob();
+
+      // 4. Create a temporary object URL for the copied file and trigger download
+      const blobUrl = URL.createObjectURL(fileBlob);
+      const tempLink = document.createElement('a');
+      tempLink.href = blobUrl;
+      tempLink.download = newFileName;
+
+      document.body.appendChild(tempLink);
+      tempLink.click();
+
+      // 5. Clean up memory
+      document.body.removeChild(tempLink);
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error('Download failed:', error);
+      // Fallback: open original file if fetch fails
+      window.open(fileUrl, '_blank');
+    }
+  });
+
+/* ===== CONTACT FORM TO EMAIL (AJAX via Web3Forms) ===== */
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const formStatus = document.getElementById('contactFormStatus');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    formStatus.textContent = '';
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm)
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'The form service rejected the message.');
+      }
+
+      formStatus.textContent = 'Message sent successfully. Thank you!';
+      submitBtn.textContent = 'Message Sent!';
+      contactForm.reset();
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      formStatus.textContent = 'Your message could not be sent. Please try again later.';
+      submitBtn.textContent = 'Send Failed';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+}
+/* ===== CASE STUDY MODAL ===== */
+const caseStudyModals = {
+  ecommerce: document.getElementById('caseStudyModal'),
+  'linkedin-automation': document.getElementById('linkedinAutomationModal'),
+  'adk-project': document.getElementById('adkProjectModal')
+};
+
+document.querySelectorAll('[data-case-study]').forEach(btn => {
+  const modal = caseStudyModals[btn.dataset.caseStudy];
+  if (!modal) return;
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+document.querySelectorAll('.case-study-modal').forEach(modal => {
+  const closeModal = () => {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  modal.querySelector('[data-close-case-study]').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+
+  const openModal = Object.values(caseStudyModals).find(modal => modal && modal.style.display === 'flex');
+  if (openModal) {
+    openModal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
 });
